@@ -1,0 +1,572 @@
+/* ============================================================
+   TypeOver — overlay styles
+   All selectors are namespaced to avoid collisions with page CSS
+   ============================================================ */
+
+#typeover-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: #111111;
+  color: rgba(255, 255, 255, 0.92);
+  overflow-y: auto;
+  cursor: default;
+  animation: to-fade-in 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#typeover-overlay.to-paused::after {
+  content: "PAUSED — press Esc to resume";
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,200,50,0.12);
+  color: #ffc832;
+  border: 1px solid rgba(255,200,50,0.25);
+  border-radius: 20px;
+  padding: 6px 18px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 2147483647;
+}
+
+#typeover-overlay.to-exit {
+  animation: to-fade-out 0.25s ease forwards;
+}
+
+.to-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 64px 48px 140px;
+}
+
+.to-title {
+  font-size: 1.55em;
+  font-weight: 700;
+  font-family: Georgia, Cambria, 'Times New Roman', serif;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 44px;
+  line-height: 1.3;
+  letter-spacing: -0.2px;
+}
+
+/* Article text — beautiful serif, optimised for this dark canvas */
+.to-content {
+  font-size: 19px;
+  line-height: 1.95;
+  word-break: break-word;
+  font-family: Georgia, Cambria, 'Times New Roman', serif;
+  letter-spacing: 0.012em;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- Block elements from article HTML ---- */
+
+.to-content .to-block,
+.to-content p,
+.to-content h1,
+.to-content h2,
+.to-content h3,
+.to-content h4,
+.to-content h5,
+.to-content h6,
+.to-content blockquote,
+.to-content ul,
+.to-content ol,
+.to-content li {
+  display: block;
+  margin-bottom: 1.1em;
+}
+
+.to-content h1,
+.to-content h2,
+.to-content h3 {
+  font-weight: 700;
+  color: inherit;
+  margin-top: 1.7em;
+}
+
+.to-content blockquote {
+  border-left: 2px solid currentColor;
+  padding-left: 20px;
+  opacity: 0.65;
+  font-style: italic;
+}
+
+/* ---- Images ---- */
+
+.to-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin: 24px auto;
+  opacity: 0.85;
+}
+
+.to-content figure {
+  display: block;
+  margin: 28px 0;
+  text-align: center;
+}
+
+.to-content figcaption {
+  display: block;
+  font-size: 13px;
+  color: #888;
+  margin-top: 8px;
+  font-style: italic;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ---- Characters (full mode) ---- */
+
+.to-char {
+  opacity: 0.3;
+  transition: opacity 0.12s ease, color 0.15s ease;
+}
+
+.to-char.to-revealed {
+  opacity: 1;
+}
+
+.to-char.to-revealed:not(.to-auto) {
+  animation: to-char-pop 0.1s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.to-char.to-auto {
+  opacity: 0.3;
+}
+
+.to-char.to-auto.to-revealed {
+  opacity: 1;
+}
+
+/* Next character to type */
+.to-char.to-next {
+  opacity: 1;
+  color: #E2B714;
+  border-bottom: 2px solid #E2B714;
+  padding-bottom: 1px;
+}
+
+.to-char.to-error {
+  color: #ff5555;
+  opacity: 1;
+  border-bottom: 2px solid #ff5555;
+  transition: color 0s, opacity 0s;
+}
+
+.to-char.to-skipped {
+  opacity: 0.28;
+  color: inherit;
+}
+
+/* Space indicator */
+.to-char[data-char=" "] {
+  opacity: 0;
+}
+.to-char[data-char=" "].to-next {
+  opacity: 1;
+  background: rgba(226, 183, 20, 0.15);
+  border-radius: 2px;
+  outline: 1.5px solid rgba(226, 183, 20, 0.4);
+  border-bottom: none;
+  color: transparent;
+}
+.to-char[data-char=" "].to-revealed {
+  opacity: 1;
+}
+.to-char[data-char=" "].to-skipped {
+  opacity: 0;
+}
+
+/* Enter / ↵ indicator */
+.to-enter-char {
+  opacity: 0.2;
+  font-size: 0.58em;
+  color: #E2B714;
+  font-family: -apple-system, sans-serif;
+  vertical-align: middle;
+  margin-left: 2px;
+  user-select: none;
+}
+.to-enter-char.to-next {
+  opacity: 1 !important;
+  color: #E2B714 !important;
+  border-bottom: none;
+}
+.to-enter-char.to-revealed {
+  opacity: 0;
+}
+.to-enter-char.to-skipped {
+  opacity: 0;
+}
+
+/* ---- Words (word modes: firstletter / first3) ---- */
+
+.to-word {
+  /* no opacity here */
+}
+
+.to-key {
+  opacity: 0.3;
+  transition: opacity 0.1s ease, color 0.12s ease;
+}
+
+.to-word.to-current .to-key {
+  opacity: 0.75;
+  color: inherit;
+}
+
+.to-key.to-next {
+  opacity: 1 !important;
+  color: #E2B714 !important;
+  border-bottom: 2px solid #E2B714;
+  padding-bottom: 1px;
+}
+
+.to-key.to-typed {
+  opacity: 1 !important;
+  color: #E2B714 !important;
+  transition: color 0.08s ease;
+}
+
+.to-key.to-error {
+  color: #ff5555 !important;
+  opacity: 1 !important;
+  border-bottom: 2px solid #ff5555;
+}
+
+.to-rest {
+  opacity: 0.3;
+  transition: opacity 0.07s ease;
+}
+
+.to-word.to-revealed .to-key,
+.to-word.to-revealed .to-rest {
+  opacity: 1;
+  color: inherit;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.to-word.to-skipped .to-key,
+.to-word.to-skipped .to-rest {
+  opacity: 0.28;
+  color: inherit;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.to-space {
+  opacity: 0.3;
+  transition: opacity 0.07s ease;
+}
+
+.to-space.to-revealed {
+  opacity: 1;
+}
+
+/* ---- Cursor ---- */
+
+.to-cursor {
+  position: fixed;
+  width: 2px;
+  background: #E2B714;
+  border-radius: 1px;
+  pointer-events: none;
+  z-index: 2147483647;
+  animation: to-blink-smooth 1s ease-in-out infinite;
+  /* no CSS transition — position is driven by JS rAF animation, same as MonkeyType's anime.js approach */
+}
+
+/* ---- Live HUD — compact pill, top-right ---- */
+
+#to-hud {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2147483647;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 24px;
+  padding: 7px 16px;
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font-family: "SF Mono", "Cascadia Code", "Fira Code", ui-monospace, monospace;
+  pointer-events: none;
+  animation: to-fade-in 0.4s ease;
+}
+
+.to-hud-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.to-hud-label {
+  font-size: 7.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: rgba(255,255,255,0.3);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.to-hud-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: #E2B714;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.5px;
+}
+
+/* ---- Stats modal ---- */
+
+#typeover-stats {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: rgba(0, 0, 0, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: to-fade-in 0.2s ease;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ts-box {
+  background: #0f0f0f;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 40px 44px 36px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  width: 560px;
+  max-width: calc(100vw - 40px);
+  animation: ts-slide-up 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ts-slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero section */
+.ts-hero {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 32px;
+}
+
+.ts-hero-stat {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ts-hero-stat:first-child {
+  align-items: flex-start;
+}
+
+.ts-hero-stat:last-child {
+  align-items: flex-end;
+}
+
+.ts-hero-val {
+  font-size: 76px;
+  font-weight: 700;
+  color: #E2B714;
+  line-height: 0.88;
+  letter-spacing: -4px;
+  font-variant-numeric: tabular-nums;
+  font-family: "SF Mono", "Cascadia Code", "Fira Code", ui-monospace, monospace;
+}
+
+.ts-hero-unit {
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  font-family: "SF Mono", "Cascadia Code", "Fira Code", ui-monospace, monospace;
+}
+
+.ts-hero-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: rgba(255,255,255,0.25);
+  margin-top: 10px;
+}
+
+.ts-hero-divider {
+  width: 1px;
+  height: 52px;
+  background: rgba(255,255,255,0.07);
+  flex-shrink: 0;
+  margin: 0 36px;
+  align-self: center;
+}
+
+/* Graph */
+.ts-graph-wrap {
+  position: relative;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 12px;
+  height: 186px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.ts-graph {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ts-graph-label-y {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-size: 8.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: rgba(255,255,255,0.16);
+  pointer-events: none;
+}
+
+.ts-graph-label-x {
+  position: absolute;
+  bottom: 7px;
+  right: 12px;
+  font-size: 8.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: rgba(255,255,255,0.16);
+  pointer-events: none;
+}
+
+/* Bottom stats grid */
+.ts-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.ts-stat-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 10px;
+  padding: 14px 8px;
+}
+
+.ts-cell-val {
+  font-size: 19px;
+  font-weight: 600;
+  color: #e8e8e8;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.5px;
+  font-family: "SF Mono", "Cascadia Code", "Fira Code", ui-monospace, monospace;
+}
+
+.ts-cell-label {
+  font-size: 8.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: rgba(255,255,255,0.22);
+}
+
+/* Close button */
+.ts-close {
+  display: block;
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 10px;
+  color: rgba(255,255,255,0.38);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 12px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.ts-close:hover {
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.65);
+}
+
+/* ---- Toast ---- */
+
+.to-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  border-radius: 20px;
+  padding: 10px 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  pointer-events: none;
+  animation: to-fade-in 0.2s ease, to-fade-out 0.3s ease 3.7s forwards;
+}
+
+.to-toast-error {
+  background: rgba(42, 20, 20, 0.9);
+  border: 1px solid rgba(107, 58, 58, 0.6);
+  color: #ff8080;
+  backdrop-filter: blur(12px);
+}
+
+/* ---- Keyframes ---- */
+
+@keyframes to-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes to-blink-smooth {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes to-char-pop {
+  from { transform: scale(1.12); }
+  to   { transform: scale(1); }
+}
+
+@keyframes to-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes to-fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}

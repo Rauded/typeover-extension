@@ -1,0 +1,478 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 300px;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #141414;
+  color: #e8e8e8;
+  padding: 16px 16px 14px;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ─────────────────────────���────────────────────── */
+
+.header {
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.09);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.logo-mark {
+  font-size: 14px;
+  font-weight: 700;
+  color: #E2B714;
+  font-family: "SF Mono", "Cascadia Code", ui-monospace, monospace;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.logo-text {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: #fff;
+}
+
+.tagline {
+  color: rgba(255,255,255,0.4);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* ── Section ─────────────────────────────────────────────── */
+
+.section {
+  margin-bottom: 14px;
+}
+
+.section-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 7px;
+}
+
+/* ── Mode toggle ─────────────────────────────────────────── */
+
+.mode-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.mode-btn {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 8px;
+  padding: 9px 8px 8px;
+  cursor: pointer;
+  color: rgba(255,255,255,0.55);
+  text-align: center;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.mode-btn:hover {
+  background: rgba(255,255,255,0.09);
+  border-color: rgba(255,255,255,0.16);
+  color: rgba(255,255,255,0.82);
+}
+
+.mode-btn--wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+.mode-btn--wide .mode-desc {
+  opacity: 0.75;
+}
+
+.mode-btn.active {
+  background: rgba(226, 183, 20, 0.12);
+  border-color: rgba(226, 183, 20, 0.4);
+  color: #E2B714;
+}
+
+.mode-icon {
+  font-size: 13px;
+  font-weight: 700;
+  font-family: "SF Mono", "Cascadia Code", ui-monospace, monospace;
+  line-height: 1;
+  color: inherit;
+}
+
+.mode-name {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+  color: inherit;
+}
+
+.mode-desc {
+  font-size: 10px;
+  color: inherit;
+  opacity: 0.68;
+  font-weight: 400;
+}
+
+/* ── Slider ──────────────────────────────────────────────── */
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+input[type="range"] {
+  flex: 1;
+  appearance: none;
+  height: 3px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  background: #E2B714;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.slider-val {
+  font-size: 14px;
+  font-weight: 700;
+  color: #E2B714;
+  min-width: 18px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Error toggle ────────────────────────────────────────── */
+
+.error-toggle {
+  display: flex;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 7px;
+}
+
+.err-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  color: rgba(255,255,255,0.45);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background 0.12s, color 0.12s;
+  font-family: inherit;
+}
+
+.err-btn:hover {
+  color: rgba(255,255,255,0.75);
+}
+
+.err-btn.active {
+  background: rgba(255,255,255,0.09);
+  color: #e8e8e8;
+  font-weight: 600;
+}
+
+.hint {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.45;
+  font-weight: 400;
+}
+
+/* ── Cursor colour picker ────────────────────────────────── */
+
+.cp-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 8px;
+  padding: 7px 10px;
+  cursor: pointer;
+  transition: border-color 0.12s;
+  user-select: none;
+}
+
+.cp-trigger:hover { border-color: rgba(255,255,255,0.18); }
+
+.cp-preview {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: #E2B714;
+}
+
+.cp-hex-label {
+  flex: 1;
+  font-size: 11.5px;
+  font-family: "SF Mono", "Cascadia Code", ui-monospace, monospace;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.5px;
+}
+
+.cp-arrow {
+  width: 10px;
+  height: 6px;
+  flex-shrink: 0;
+  transition: transform 0.15s;
+}
+
+.cp-panel {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cp-sv-wrap {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: crosshair;
+  user-select: none;
+  line-height: 0;
+}
+
+.cp-sv-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 148px;
+  border-radius: 6px;
+}
+
+.cp-sv-handle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(0,0,0,0.1);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  top: 0;
+  left: 0;
+}
+
+.cp-hue-wrap {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  height: 14px;
+  user-select: none;
+  line-height: 0;
+}
+
+.cp-hue-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.cp-hue-handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 14px;
+  background: #fff;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.3);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.cp-hex-row {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 7px;
+  padding: 0 10px;
+  height: 32px;
+  gap: 4px;
+  transition: border-color 0.12s;
+}
+
+.cp-hex-row:focus-within { border-color: rgba(255,255,255,0.24); }
+
+.cp-hash {
+  font-size: 12px;
+  color: rgba(255,255,255,0.38);
+  font-family: "SF Mono", "Cascadia Code", ui-monospace, monospace;
+}
+
+.cp-hex-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: rgba(255,255,255,0.8);
+  font-size: 12px;
+  font-family: "SF Mono", "Cascadia Code", ui-monospace, monospace;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.cp-hex-input::placeholder { color: rgba(255,255,255,0.2); }
+
+.cp-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.cp-chip {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1.5px solid rgba(255,255,255,0.08);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.1s ease, border-color 0.1s;
+  flex-shrink: 0;
+}
+
+.cp-chip:hover {
+  transform: scale(1.2);
+  border-color: rgba(255,255,255,0.35);
+}
+
+/* ── Activate button ─────────────────────────────────────── */
+
+.activate-btn {
+  width: 100%;
+  background: #E2B714;
+  border: none;
+  border-radius: 9px;
+  padding: 11px;
+  color: #141414;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s, opacity 0.12s;
+  margin-bottom: 11px;
+  letter-spacing: 0.1px;
+  font-family: inherit;
+}
+
+.activate-btn:hover {
+  background: #f0c620;
+}
+
+.activate-btn:active {
+  opacity: 0.85;
+}
+
+.activate-btn.active-state {
+  background: rgba(255, 80, 80, 0.14);
+  color: #ff7070;
+  border: 1px solid rgba(255, 80, 80, 0.28);
+}
+
+.activate-btn.active-state:hover {
+  background: rgba(255, 80, 80, 0.22);
+}
+
+/* ── Shortcuts ───────────────────────────────────────────── */
+
+.shortcuts {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  color: rgba(255,255,255,0.38);
+  font-size: 10.5px;
+  font-weight: 400;
+}
+
+kbd {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: "SF Mono", "Cascadia Code", ui-monospace, monospace;
+  font-size: 10px;
+  color: rgba(255,255,255,0.55);
+}
+
+/* ── Divider ─────────────────────────────────────────────── */
+
+.divider {
+  height: 1px;
+  background: rgba(255,255,255,0.07);
+  margin: 12px 0 10px;
+}
+
+/* ── Ko-fi donation button ───────────────────────────────── */
+
+.kofi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 8px;
+  padding: 10px 20px;
+  background: #f45d22;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 32px;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  font-family: inherit;
+}
+
+.kofi-btn:hover {
+  opacity: 0.85;
+}
+
+.kofi-btn img {
+  height: 18px;
+}

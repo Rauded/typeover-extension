@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeOver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <span class="logo-mark">T/</span>
+      <span class="logo-text">TypeOver</span>
+    </div>
+    <p class="tagline">Type articles as you read them</p>
+  </div>
+
+  <div class="section">
+    <label class="section-label">Mode</label>
+    <div class="mode-toggle" id="modeToggle">
+      <button class="mode-btn" data-mode="flow">
+        <span class="mode-icon">→</span>
+        <span class="mode-name">Flow</span>
+        <span class="mode-desc">Any key moves on</span>
+      </button>
+      <button class="mode-btn active" data-mode="full">
+        <span class="mode-icon">Aa</span>
+        <span class="mode-name">Full</span>
+        <span class="mode-desc">Every character</span>
+      </button>
+      <button class="mode-btn" data-mode="first3">
+        <span class="mode-icon">Ab·</span>
+        <span class="mode-name">First 3</span>
+        <span class="mode-desc">3 letters / word</span>
+      </button>
+      <button class="mode-btn" data-mode="firstletter">
+        <span class="mode-icon">A·</span>
+        <span class="mode-name">First 1</span>
+        <span class="mode-desc">1 key / word</span>
+      </button>
+      <button class="mode-btn mode-btn--wide" data-mode="speedread">
+        <span class="mode-icon">⇥</span>
+        <span class="mode-name">Speed Reading</span>
+        <span class="mode-desc">Tab reveals each word — no typing</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="section flow-options" id="flowOptions" style="display:none">
+    <label class="section-label">Keys per word</label>
+    <div class="slider-row">
+      <input type="range" id="flowSlider" min="1" max="5" value="1" step="1" />
+      <span class="slider-val" id="flowSliderVal">1</span>
+    </div>
+    <p class="hint" id="flowHint">1 key per word — any key reveals the whole word</p>
+  </div>
+
+  <div class="section" id="errorSection">
+    <label class="section-label">Error handling</label>
+    <div class="error-toggle" id="errorToggle">
+      <button class="err-btn active" data-strict="false">Forgiving</button>
+      <button class="err-btn" data-strict="true">Strict</button>
+    </div>
+    <p class="hint" id="errorHint">Wrong key turns red — correct key continues</p>
+  </div>
+
+  <div class="section" id="cursorColorSection">
+    <label class="section-label">Cursor colour</label>
+    <div class="cp-trigger" id="cpTrigger">
+      <div class="cp-preview" id="cpPreview"></div>
+      <span class="cp-hex-label" id="cpHexLabel">#E2B714</span>
+      <svg class="cp-arrow" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M1 1l4 4 4-4" stroke="#555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="cp-panel" id="cpPanel" style="display:none">
+      <div class="cp-sv-wrap" id="cpSvWrap">
+        <canvas id="cpSv" width="248" height="148"></canvas>
+        <div class="cp-sv-handle" id="cpSvHandle"></div>
+      </div>
+      <div class="cp-hue-wrap" id="cpHueWrap">
+        <canvas id="cpHue" width="248" height="14"></canvas>
+        <div class="cp-hue-handle" id="cpHueHandle"></div>
+      </div>
+      <div class="cp-hex-row">
+        <span class="cp-hash">#</span>
+        <input type="text" id="cpHexInput" class="cp-hex-input" placeholder="E2B714" maxlength="6" spellcheck="false" autocomplete="off" />
+      </div>
+      <div class="cp-presets" id="cpPresets"></div>
+    </div>
+  </div>
+
+  <button class="activate-btn" id="activateBtn">
+    Activate on this page
+  </button>
+
+  <div class="shortcuts" id="shortcuts">
+    <span><kbd>Tab</kbd> skip word</span>
+    <span><kbd>Esc</kbd> pause</span>
+    <span><kbd>Esc Esc</kbd> exit</span>
+  </div>
+  <div class="shortcuts" id="shortcuts-speedread" style="display:none">
+    <span><kbd>Tab</kbd> next word</span>
+    <span><kbd>Esc Esc</kbd> exit</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <button class="kofi-btn" id="kofiBtn">
+    <img src="https://storage.ko-fi.com/cdn/cup-border.png" alt="" />
+    Support me
+  </button>
+
+  <script src="popup.js"></script>
+</body>
+</html>
